@@ -24,7 +24,7 @@ _The links to the lecture slides and directed work will always be provided short
 | 23/03/2026 | W8  | Sprint 4 | ML & LLM optimisation | [Lecture slides](lectures/08_ML_LLM_Optimisation.pdf) | [Lab7](directed_work/07_vllm/README.md) |
 | 30/03/2026 | W9  | Sprint 5 | Monitoring & vector databases | [Lecture slides](lectures/09_monitoring_and_vector_databases.pdf) | [Lab8](directed_work/08_streamlit/README.md) |
 | 06/04/2026 | | | Holiday | |
-| 13/04/2026 | W10 | Sprint 5 | Agentic AI | | [Lab9](directed_work/09_agent/README.md) | 
+| 13/04/2026 | W10 | Sprint 5 | Agentic AI | | [Lab9](directed_work/09_agent/README.md) |
 | 20/04/2026 | | | Holiday | |
 | 27/04/2026 | | | Holiday | |
 | 04/05/2026 | W11 | Sprint 6 | LLMOps & Trustworthy AI | [Lecture slides](lectures/11_llmops_and_trustworthy_ai.pdf) | No lab |
@@ -37,15 +37,15 @@ _The links to the lecture slides and directed work will always be provided short
 #### Pillars
 1. **Relevant**: Focused on core concepts of building ML/AI applications. Tailored choice of current best practices.
 2. **Practical**: Concrete Labs, resources, real life examples, time to experiment, support line, …
-3. **Engaging**: Interactive class session. Healthy tempo (break out exercises, QA, …). 
+3. **Engaging**: Interactive class session. Healthy tempo (break out exercises, QA, …).
 
 #### Learning Streams
 1. **Lectures**: Present theoretical concepts and practices. Usually the first part of each class.
-2. **Directed work**: Directed work are there to learn how to use key tools widely used to build ML/AI systems. They've been cherry picked based on usability, performance, popularity and accessibility. 
+2. **Directed work**: Directed work are there to learn how to use key tools widely used to build ML/AI systems. They've been cherry picked based on usability, performance, popularity and accessibility.
 3. **Project**: You will apply the theoretical and technical learnings in one large group project. You will build a ML application in an engaging way - you're in the driving seat.
 
 
-## Project 
+## Project
 
 All the project info can be found in the [project/project_instructions.pdf](project/project_instructions.pdf) document.
 
@@ -55,18 +55,18 @@ All the project info can be found in the [project/project_instructions.pdf](proj
 - MS2: You will pick a spot between the 30th of March and the 2nd of April. The exact spot available will be announced later.
 - MS3: Each group will present in the classroom, other groups can attend the presentation. It will be on the 11th of May.
 
-## Exam 
+## Exam
 
 The exam will take the form of an oral exam in which you will have to answer a series of 4-5 questions based on a case study. The case study will be given a hypothetical ML/AI application use case and you will have to answer different design questions based on the concepts taught during this course.
 
 Two practice exams can be found in the [exams/](exams/) folder.
 
 ## Logistic
-- **Teaching Staff**: 
+- **Teaching Staff**:
   - Thomas Vrancken (Instructor)
   - Matthias Pirlet (Teaching Assistant)
 - **Communication**: Main communication point will be Discord (link sent by email). Official communication might also be sent by email.
-- **Support**: After each class, there is dedicated time for students to work on their projects and ask questions to the teaching staff. 
+- **Support**: After each class, there is dedicated time for students to work on their projects and ask questions to the teaching staff.
 
 ## Resources
 
@@ -80,7 +80,7 @@ doi: [10.1109/MS.2023.3310768](https://www.computer.org/csdl/magazine/so/2024/02
   - CS 329S: Machine Learning Systems Design ([link](https://stanford-cs329s.github.io/))
   - Chip Huyen
 - Carnegie-Mellon University
-  - Machine Learning in Production / AI Engineering ([link](https://ckaestne.github.io/seai/)) 
+  - Machine Learning in Production / AI Engineering ([link](https://ckaestne.github.io/seai/))
   - Christian Kästner
 
 #### General MLSD resources

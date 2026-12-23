@@ -35,12 +35,12 @@ from flask import Flask
 app = Flask(__name__)
 
 
-@app.route('/')
+@app.route("/")
 def hello_world():
-    return 'Hello, World!'
+    return "Hello, World!"
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run()
 ```
 
@@ -85,9 +85,9 @@ Try it yourself! Change the return value of `hello_world()` to `'Hello from Flas
 **Routing** maps URLs to Python functions. Each `@app.route()` decorator creates a mapping between a URL path and a view function (the function that handles the request).
 
 ```python
-@app.route('/about')
+@app.route("/about")
 def about():
-    return 'This is the about page'
+    return "This is the about page"
 ```
 
 Visit `http://localhost:5000/about` to see the result.
@@ -97,9 +97,9 @@ Visit `http://localhost:5000/about` to see the result.
 Routes can contain **variable sections** in angle brackets. Flask passes their values as function arguments:
 
 ```python
-@app.route('/hello/<username>')
+@app.route("/hello/<username>")
 def hello(username):
-    return f'Hello, {username}!'
+    return f"Hello, {username}!"
 ```
 
 Visiting `http://localhost:5000/hello/Alice` returns `Hello, Alice!`. This is how you create endpoints that respond differently based on the URL, for example, an ML endpoint that takes a model name as part of the path.
@@ -114,25 +114,25 @@ from flask import Flask, redirect, url_for
 app = Flask(__name__)
 
 
-@app.route('/admin')
+@app.route("/admin")
 def hello_admin():
-    return 'Hello Admin'
+    return "Hello Admin"
 
 
-@app.route('/guest/<guest>')
+@app.route("/guest/<guest>")
 def hello_guest(guest):
-    return f'Hello {guest} as Guest'
+    return f"Hello {guest} as Guest"
 
 
-@app.route('/user/<name>')
+@app.route("/user/<name>")
 def hello_user(name):
-    if name == 'admin':
-        return redirect(url_for('hello_admin'))
+    if name == "admin":
+        return redirect(url_for("hello_admin"))
     else:
-        return redirect(url_for('hello_guest', guest=name))
+        return redirect(url_for("hello_guest", guest=name))
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)
 ```
 
@@ -162,23 +162,21 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-incomes = [
-    {'description': 'salary', 'amount': 5000}
-]
+incomes = [{"description": "salary", "amount": 5000}]
 
 
-@app.route('/incomes')
+@app.route("/incomes")
 def get_incomes():
     return jsonify(incomes)
 
 
-@app.route('/incomes', methods=['POST'])
+@app.route("/incomes", methods=["POST"])
 def add_income():
     incomes.append(request.get_json())
-    return '', 204
+    return "", 204
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)
 ```
 
@@ -219,12 +217,12 @@ from flask import Flask, render_template
 app = Flask(__name__)
 
 
-@app.route('/hello/<name>')
+@app.route("/hello/<name>")
 def hello(name=None):
-    return render_template('hello.html', name=name)
+    return render_template("hello.html", name=name)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)
 ```
 

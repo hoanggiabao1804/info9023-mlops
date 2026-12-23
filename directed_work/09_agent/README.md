@@ -123,7 +123,12 @@ from agno.agent import Agent
 from agno.models.google import Gemini
 
 agent = Agent(
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     instructions="You are a helpful assistant. Be concise.",
     markdown=True,
 )
@@ -153,7 +158,12 @@ from agno.models.google import Gemini
 from agno.tools.duckduckgo import DuckDuckGoTools
 
 agent = Agent(
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     tools=[DuckDuckGoTools()],
     instructions="You are a research assistant. Search the web when you need current information.",
     markdown=True,
@@ -174,18 +184,27 @@ from agno.models.google import Gemini
 from agno.tools.yfinance import YFinanceTools
 
 finance_agent = Agent(
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
-    tools=[YFinanceTools(
-        enable_stock_price=True,
-        enable_analyst_recommendations=True,
-        enable_company_info=True,
-        enable_company_news=True,
-    )],
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
+    tools=[
+        YFinanceTools(
+            enable_stock_price=True,
+            enable_analyst_recommendations=True,
+            enable_company_info=True,
+            enable_company_news=True,
+        )
+    ],
     instructions="You are a financial analyst. Look up real data before answering.",
     markdown=True,
 )
 
-finance_agent.print_response("How is NVIDIA doing? Give me the stock price and recent news.", stream=True)
+finance_agent.print_response(
+    "How is NVIDIA doing? Give me the stock price and recent news.", stream=True
+)
 ```
 
 Agno has many more built-in tools: Wikipedia, arXiv, HackerNews, GitHub, Slack, Google Sheets, and more. Browse the [tools documentation](https://docs.agno.com/tools/toolkits/overview) to see the full list.
@@ -198,7 +217,10 @@ You can turn any Python function into a tool. The function name becomes the tool
 from agno.agent import Agent
 from agno.models.google import Gemini
 
-def calculate_compound_interest(principal: float, annual_rate: float, years: int) -> str:
+
+def calculate_compound_interest(
+    principal: float, annual_rate: float, years: int
+) -> str:
     """Calculate compound interest.
 
     Args:
@@ -213,14 +235,23 @@ def calculate_compound_interest(principal: float, annual_rate: float, years: int
     interest = final - principal
     return f"Initial: ${principal:,.2f}, Final: ${final:,.2f}, Interest earned: ${interest:,.2f}"
 
+
 agent = Agent(
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     tools=[calculate_compound_interest],
     instructions="You are a financial advisor. Use the compound interest calculator when needed.",
     markdown=True,
 )
 
-agent.print_response("If I invest $10,000 at 7% annual return for 20 years, how much will I have?", stream=True)
+agent.print_response(
+    "If I invest $10,000 at 7% annual return for 20 years, how much will I have?",
+    stream=True,
+)
 ```
 
 Put all the code from sections 4.1 through 4.3 into `src/first_agent.py` and run it to verify everything works.
@@ -244,26 +275,43 @@ from agno.tools.yfinance import YFinanceTools
 
 web_agent = Agent(
     name="Web Researcher",
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     tools=[DuckDuckGoTools()],
     instructions="You search the web for current information. Return factual, sourced answers.",
 )
 
 finance_agent = Agent(
     name="Financial Analyst",
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
-    tools=[YFinanceTools(
-        enable_stock_price=True,
-        enable_analyst_recommendations=True,
-        enable_company_news=True,
-    )],
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
+    tools=[
+        YFinanceTools(
+            enable_stock_price=True,
+            enable_analyst_recommendations=True,
+            enable_company_news=True,
+        )
+    ],
     instructions="You analyze financial data. Always look up real numbers before answering.",
 )
 
 team = Team(
     name="Research Team",
     mode="coordinate",
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     members=[web_agent, finance_agent],
     instructions="You are the team leader. Delegate research to the Web Researcher and financial questions to the Financial Analyst. Synthesize their findings into a final answer.",
     markdown=True,
@@ -305,6 +353,7 @@ import chromadb
 chroma_client = chromadb.Client()
 collection = chroma_client.create_collection(name="mlops_knowledge")
 
+
 def load_documents(directory):
     documents = []
     metadatas = []
@@ -324,6 +373,7 @@ def load_documents(directory):
 
     collection.add(documents=documents, metadatas=metadatas, ids=ids)
     print(f"Loaded {len(documents)} chunks from {directory}")
+
 
 load_documents("data/")
 ```
@@ -356,7 +406,12 @@ from agno.agent import Agent
 from agno.models.google import Gemini
 
 rag_agent = Agent(
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     tools=[search_knowledge_base],
     instructions="You are an MLOps expert. Use the knowledge base to answer questions. Always cite the source document.",
     markdown=True,
@@ -395,6 +450,7 @@ from agno.tools.yfinance import YFinanceTools
 chroma_client = chromadb.Client()
 collection = chroma_client.create_collection(name="mlops_knowledge")
 
+
 def load_documents(directory):
     documents, metadatas, ids = [], [], []
     for filename in os.listdir(directory):
@@ -410,7 +466,9 @@ def load_documents(directory):
     collection.add(documents=documents, metadatas=metadatas, ids=ids)
     print(f"Loaded {len(documents)} chunks")
 
+
 load_documents("data/")
+
 
 def search_knowledge_base(query: str) -> str:
     """Search the MLOps knowledge base for information about CI/CD, model monitoring, feature stores, and experiment tracking.
@@ -427,24 +485,46 @@ def search_knowledge_base(query: str) -> str:
         formatted.append(f"[Source: {metadata['source']}]\n{doc}")
     return "\n\n---\n\n".join(formatted)
 
+
 # --- Specialist agents ---
 web_agent = Agent(
     name="Web Researcher",
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     tools=[DuckDuckGoTools()],
     instructions="You search the web for current information.",
 )
 
 finance_agent = Agent(
     name="Financial Analyst",
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
-    tools=[YFinanceTools(enable_stock_price=True, enable_analyst_recommendations=True, enable_company_news=True)],
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
+    tools=[
+        YFinanceTools(
+            enable_stock_price=True,
+            enable_analyst_recommendations=True,
+            enable_company_news=True,
+        )
+    ],
     instructions="You analyze financial data. Always look up real numbers.",
 )
 
 mlops_agent = Agent(
     name="MLOps Expert",
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     tools=[search_knowledge_base],
     instructions="You answer questions about MLOps using the knowledge base. Always cite sources.",
 )
@@ -453,7 +533,12 @@ mlops_agent = Agent(
 team = Team(
     name="Expert Team",
     mode="coordinate",
-    model=Gemini(id="gemini-2.5-flash", vertexai=True, project_id="YOUR_PROJECT_ID", location="europe-west1"),
+    model=Gemini(
+        id="gemini-2.5-flash",
+        vertexai=True,
+        project_id="YOUR_PROJECT_ID",
+        location="europe-west1",
+    ),
     members=[web_agent, finance_agent, mlops_agent],
     instructions="You lead a team of experts. Route questions to the right specialist. For MLOps topics use the MLOps Expert. For finance use the Financial Analyst. For general research use the Web Researcher. Combine their answers into a clear final response.",
     markdown=True,
@@ -461,9 +546,14 @@ team = Team(
 
 # --- Test ---
 if __name__ == "__main__":
-    team.print_response("What is model monitoring and why does it matter in production ML systems?", stream=True)
+    team.print_response(
+        "What is model monitoring and why does it matter in production ML systems?",
+        stream=True,
+    )
     print("\n" + "=" * 60 + "\n")
-    team.print_response("How is NVIDIA stock doing and what is the latest AI chip news?", stream=True)
+    team.print_response(
+        "How is NVIDIA stock doing and what is the latest AI chip news?", stream=True
+    )
 ```
 
 ```bash
@@ -482,6 +572,7 @@ from src.agent import team
 
 app = Flask(__name__)
 
+
 @app.route("/ask", methods=["POST"])
 def ask():
     data = request.get_json()
@@ -492,6 +583,7 @@ def ask():
     response = team.run(question, stream=False)
     answer = response.content if hasattr(response, "content") else str(response)
     return jsonify({"answer": answer})
+
 
 @app.route("/health")
 def health():

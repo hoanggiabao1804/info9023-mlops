@@ -217,6 +217,7 @@ Google Cloud Storage is an object storage service for storing any type of data (
 ```python
 from google.cloud import storage
 
+
 def create_bucket(project_id, bucket_name, location="europe-west1"):
     """Creates a new bucket in the specified project."""
     client = storage.Client(project=project_id)
@@ -224,11 +225,12 @@ def create_bucket(project_id, bucket_name, location="europe-west1"):
     new_bucket = client.create_bucket(bucket, location=location)
     print(f"Bucket {new_bucket.name} created in {new_bucket.location}")
 
+
 # Example usage
 create_bucket(
     project_id="your-project-id",
     bucket_name="mlops-2026-yourname",
-    location="europe-west1"
+    location="europe-west1",
 )
 ```
 
@@ -245,6 +247,7 @@ pip install google-cloud-storage
 ```python
 from google.cloud import storage
 
+
 def upload_to_gcs(project_id, bucket_name, source_file_path, destination_blob_name):
     """Uploads a file to Google Cloud Storage."""
     client = storage.Client(project=project_id)
@@ -252,14 +255,17 @@ def upload_to_gcs(project_id, bucket_name, source_file_path, destination_blob_na
     blob = bucket.blob(destination_blob_name)
 
     blob.upload_from_filename(source_file_path)
-    print(f"File {source_file_path} uploaded to gs://{bucket_name}/{destination_blob_name}")
+    print(
+        f"File {source_file_path} uploaded to gs://{bucket_name}/{destination_blob_name}"
+    )
+
 
 # Example usage
 upload_to_gcs(
     project_id="your-project-id",
     bucket_name="your-bucket-name",
     source_file_path="local_data.csv",
-    destination_blob_name="data/uploaded_file.csv"
+    destination_blob_name="data/uploaded_file.csv",
 )
 ```
 
@@ -272,6 +278,7 @@ def list_blobs(project_id, bucket_name, prefix=None):
 
     for blob in blobs:
         print(blob.name)
+
 
 # List all files
 list_blobs("your-project-id", "your-bucket-name")
@@ -289,14 +296,17 @@ def download_from_gcs(project_id, bucket_name, source_blob_name, destination_fil
     blob = bucket.blob(source_blob_name)
 
     blob.download_to_filename(destination_file_path)
-    print(f"File gs://{bucket_name}/{source_blob_name} downloaded to {destination_file_path}")
+    print(
+        f"File gs://{bucket_name}/{source_blob_name} downloaded to {destination_file_path}"
+    )
+
 
 # Example usage
 download_from_gcs(
     project_id="your-project-id",
     bucket_name="your-bucket-name",
     source_blob_name="data/uploaded_file.csv",
-    destination_file_path="downloaded_data.csv"
+    destination_file_path="downloaded_data.csv",
 )
 ```
 
@@ -377,11 +387,9 @@ print(f"Created dataset {dataset.project}.{dataset.dataset_id}")
 ```python
 import pandas as pd
 
-df = pd.DataFrame({
-    "name": ["Alice", "Bob", "Charlie"],
-    "age": [25, 30, 35],
-    "score": [95, 87, 92]
-})
+df = pd.DataFrame(
+    {"name": ["Alice", "Bob", "Charlie"], "age": [25, 30, 35], "score": [95, 87, 92]}
+)
 
 table_id = f"{project_id}.{dataset_id}.students"
 job = client.load_table_from_dataframe(df, table_id)
@@ -404,11 +412,13 @@ Note: `db-dtypes` is required for converting BigQuery results to pandas DataFram
 from google.cloud import bigquery
 import pandas as pd
 
+
 def query_bigquery(query):
     """Runs a BigQuery SQL query and returns a DataFrame."""
     client = bigquery.Client()
     query_job = client.query(query)
     return query_job.to_dataframe()
+
 
 project_id = "your-project-id"
 dataset = "mlops_lab"
@@ -442,6 +452,7 @@ print(df)
 from google.cloud import bigquery
 import pandas as pd
 
+
 def insert_to_bigquery(df, project_id, dataset, table):
     """Inserts a DataFrame into a BigQuery table."""
     client = bigquery.Client()
@@ -452,11 +463,9 @@ def insert_to_bigquery(df, project_id, dataset, table):
 
     print(f"Loaded {len(df)} rows into {table_id}")
 
+
 # Example
-df = pd.DataFrame({
-    "name": ["Alice", "Bob"],
-    "score": [95, 87]
-})
+df = pd.DataFrame({"name": ["Alice", "Bob"], "score": [95, 87]})
 insert_to_bigquery(df, "your-project-id", "mlops_lab", "scores")
 ```
 
@@ -542,12 +551,14 @@ pip install google-cloud-firestore
 ```python
 from google.cloud import firestore
 
+
 def create_document(collection, document_id, data):
     """Creates a document in Firestore."""
-    db = firestore.Client(database='mlops-db')
+    db = firestore.Client(database="mlops-db")
     doc_ref = db.collection(collection).document(document_id)
     doc_ref.set(data)
     print(f"Document {document_id} created in {collection}")
+
 
 # Example: Add a user
 create_document(
@@ -557,8 +568,8 @@ create_document(
         "name": "Alice",
         "email": "alice@example.com",
         "score": 95,
-        "created_at": firestore.SERVER_TIMESTAMP
-    }
+        "created_at": firestore.SERVER_TIMESTAMP,
+    },
 )
 ```
 
@@ -566,7 +577,7 @@ create_document(
 ```python
 def read_document(collection, document_id):
     """Reads a document from Firestore."""
-    db = firestore.Client(database='mlops-db')
+    db = firestore.Client(database="mlops-db")
     doc_ref = db.collection(collection).document(document_id)
     doc = doc_ref.get()
 
@@ -575,6 +586,7 @@ def read_document(collection, document_id):
     else:
         print(f"Document {document_id} not found")
         return None
+
 
 # Example
 user = read_document("users", "user_001")
@@ -585,10 +597,11 @@ print(user)
 ```python
 def update_document(collection, document_id, updates):
     """Updates fields in a Firestore document."""
-    db = firestore.Client(database='mlops-db')
+    db = firestore.Client(database="mlops-db")
     doc_ref = db.collection(collection).document(document_id)
     doc_ref.update(updates)
     print(f"Document {document_id} updated")
+
 
 # Example: Update score
 update_document("users", "user_001", {"score": 98})
@@ -598,10 +611,11 @@ update_document("users", "user_001", {"score": 98})
 ```python
 def delete_document(collection, document_id):
     """Deletes a document from Firestore."""
-    db = firestore.Client(database='mlops-db')
+    db = firestore.Client(database="mlops-db")
     doc_ref = db.collection(collection).document(document_id)
     doc_ref.delete()
     print(f"Document {document_id} deleted")
+
 
 # Example
 delete_document("users", "user_001")
@@ -611,13 +625,14 @@ delete_document("users", "user_001")
 ```python
 def query_documents(collection, field, operator, value):
     """Queries documents in a collection."""
-    db = firestore.Client(database='mlops-db')
+    db = firestore.Client(database="mlops-db")
     docs = db.collection(collection).where(field, operator, value).stream()
 
     results = []
     for doc in docs:
         results.append({"id": doc.id, **doc.to_dict()})
     return results
+
 
 # Example: Find users with score > 90
 high_scorers = query_documents("users", "score", ">", 90)

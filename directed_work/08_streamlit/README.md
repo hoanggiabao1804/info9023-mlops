@@ -67,16 +67,19 @@ from sklearn.preprocessing import MinMaxScaler
 BUCKET = "https://storage.googleapis.com/YOUR_PROJECT_ID-streamlit-data"
 
 housing = pd.read_csv(f"{BUCKET}/housing.csv")
-iris    = pd.read_csv(f"{BUCKET}/iris.csv")
-stocks  = pd.read_csv(f"{BUCKET}/all_stocks_5yr.csv")
-wine    = pd.read_csv(f"{BUCKET}/winequality-red.csv")
+iris = pd.read_csv(f"{BUCKET}/iris.csv")
+stocks = pd.read_csv(f"{BUCKET}/all_stocks_5yr.csv")
+wine = pd.read_csv(f"{BUCKET}/winequality-red.csv")
 
-dataset = st.sidebar.selectbox("Select dataset", [
-    "California House Price",
-    "S&P 500 stock data",
-    "Iris dataset",
-    "Wine Quality",
-])
+dataset = st.sidebar.selectbox(
+    "Select dataset",
+    [
+        "California House Price",
+        "S&P 500 stock data",
+        "Iris dataset",
+        "Wine Quality",
+    ],
+)
 theme = st.sidebar.selectbox("Select theme", ["Dark", "Light"])
 
 if theme == "Dark":
@@ -87,14 +90,14 @@ else:
     plt.style.use("default")
 
 color_map = {
-    "NEAR BAY":   "#a6cee3",
-    "INLAND":     "#b2df8a",
+    "NEAR BAY": "#a6cee3",
+    "INLAND": "#b2df8a",
     "NEAR OCEAN": "#fb9a99",
-    "ISLAND":     "#fdbf6f",
-    "<1H OCEAN":  "#cab2d6",
+    "ISLAND": "#fdbf6f",
+    "<1H OCEAN": "#cab2d6",
 }
 scaler = MinMaxScaler(feature_range=(1, 100))
-housing["size"]  = scaler.fit_transform(housing[["median_house_value"]])
+housing["size"] = scaler.fit_transform(housing[["median_house_value"]])
 housing["color"] = housing["ocean_proximity"].map(color_map)
 
 if dataset == "California House Price":
@@ -105,12 +108,13 @@ if dataset == "California House Price":
     ax.set_ylabel("Number of Houses")
     ax.set_title("Histogram of Median House Values")
     st.pyplot(fig)
-    st.map(housing, latitude="latitude", longitude="longitude",
-           size="size", color="color")
+    st.map(
+        housing, latitude="latitude", longitude="longitude", size="size", color="color"
+    )
 
 elif dataset == "S&P 500 stock data":
     stock_symbol = st.selectbox("Select a stock symbol", stocks["Name"].unique())
-    stock_data   = stocks[stocks["Name"] == stock_symbol]
+    stock_data = stocks[stocks["Name"] == stock_symbol]
     st.write(stock_data)
     st.line_chart(stock_data["close"])
     st.scatter_chart(stock_data[["close", "volume"]])
