@@ -202,13 +202,13 @@ from kfp import dsl, compiler
 from kfp.dsl import Dataset, Input, Model, Output, Metrics, HTML, component
 from google.cloud import aiplatform
 
-PROJECT_ID    = "your-project-id"
-BUCKET_NAME   = "gs://your-bucket-name"
-BQ_DATASET    = "housing_dataset"
-BQ_TABLE      = "housing"
-LOCATION      = "europe-west1"
+PROJECT_ID = "your-project-id"
+BUCKET_NAME = "gs://your-bucket-name"
+BQ_DATASET = "housing_dataset"
+BQ_TABLE = "housing"
+LOCATION = "europe-west1"
 PIPELINE_ROOT = f"{BUCKET_NAME}/pipeline_root_houseprice/"
-BASE_IMAGE    = f"{LOCATION}-docker.pkg.dev/{PROJECT_ID}/vertex-ai-pipeline-example/pipeline-base:latest"
+BASE_IMAGE = f"{LOCATION}-docker.pkg.dev/{PROJECT_ID}/vertex-ai-pipeline-example/pipeline-base:latest"
 ```
 
 A few notes on the imports:
@@ -312,12 +312,10 @@ This component is already fully implemented. Read it carefully and pay attention
 from kfp.dsl import component, Output, Dataset
 from config import BASE_IMAGE
 
+
 @component(base_image=BASE_IMAGE)
 def data_ingestion(
-    bq_project: str,
-    bq_dataset: str,
-    bq_table: str,
-    dataset: Output[Dataset]
+    bq_project: str, bq_dataset: str, bq_table: str, dataset: Output[Dataset]
 ):
     from google.cloud import bigquery
 
@@ -327,7 +325,7 @@ def data_ingestion(
         destination_uris=[f"{dataset.uri}/*.parquet"],
         job_config=bigquery.ExtractJobConfig(
             destination_format=bigquery.DestinationFormat.PARQUET
-        )
+        ),
     )
     extract_job.result()
     print(f"Exported to {dataset.uri}")
@@ -339,6 +337,7 @@ def data_ingestion(
 # src/preprocessing.py
 from kfp.dsl import component, Input, Output, Dataset
 from config import BASE_IMAGE
+
 
 @component(base_image=BASE_IMAGE)
 def preprocessing(
@@ -365,12 +364,13 @@ def preprocessing(
 from kfp.dsl import component, Input, Output, Dataset, Model, Metrics
 from config import BASE_IMAGE
 
+
 @component(base_image=BASE_IMAGE)
 def training(
     preprocessed_dataset: Input[Dataset],
     model: Output[Model],
     metrics: Output[Metrics],
-    hyperparameters: dict
+    hyperparameters: dict,
 ):
     import pandas as pd
     import torch
@@ -396,12 +396,13 @@ def training(
 from kfp.dsl import component, Input, Output, Dataset, Model, Metrics, HTML
 from config import BASE_IMAGE
 
+
 @component(base_image=BASE_IMAGE)
 def evaluation(
     model: Input[Model],
     preprocessed_dataset: Input[Dataset],
     metrics: Output[Metrics],
-    html: Output[HTML]
+    html: Output[HTML],
 ):
     import pandas as pd
     import torch
@@ -423,10 +424,7 @@ def evaluation(
 Once all components are implemented, assemble them into a pipeline using `@dsl.pipeline`. This function does not run any ML code itself. It describes the execution graph by specifying which outputs flow into which inputs, and Vertex AI handles the scheduling and data passing.
 
 ```python
-@dsl.pipeline(
-    name="houseprice_pipeline",
-    pipeline_root=PIPELINE_ROOT
-)
+@dsl.pipeline(name="houseprice_pipeline", pipeline_root=PIPELINE_ROOT)
 def houseprice_pipeline(
     bq_project: str = PROJECT_ID,
     bq_dataset: str = BQ_DATASET,
@@ -438,9 +436,7 @@ def houseprice_pipeline(
         bq_table=bq_table,
     )
 
-    preprocessing_task = preprocessing(
-        input_dataset=ingestion_task.outputs["dataset"]
-    )
+    preprocessing_task = preprocessing(input_dataset=ingestion_task.outputs["dataset"])
 
     training_task = training(
         preprocessed_dataset=preprocessing_task.outputs["preprocessed_dataset"],
@@ -448,13 +444,13 @@ def houseprice_pipeline(
             "lr": 0.001,
             "epochs": 50,
             "batch_size": 32,
-            "hidden_size": 64
-        }
+            "hidden_size": 64,
+        },
     )
 
     evaluation_task = evaluation(
         model=training_task.outputs["model"],
-        preprocessed_dataset=preprocessing_task.outputs["preprocessed_dataset"]
+        preprocessed_dataset=preprocessing_task.outputs["preprocessed_dataset"],
     )
 ```
 
@@ -463,12 +459,15 @@ def houseprice_pipeline(
 By default, Vertex AI runs each component on a small CPU machine. You can override this on any task inside the pipeline function by chaining resource methods on the task object. For example, since training is the only step that benefits from a GPU, you can attach the accelerator there and leave the other components on CPU.
 
 ```python
-training_task = training(
-    preprocessed_dataset=preprocessing_task.outputs["preprocessed_dataset"],
-    hyperparameters={...}
-).set_accelerator_type("NVIDIA_TESLA_T4") \
- .set_accelerator_limit(1) \
- .set_machine_type("n1-standard-4")
+training_task = (
+    training(
+        preprocessed_dataset=preprocessing_task.outputs["preprocessed_dataset"],
+        hyperparameters={...},
+    )
+    .set_accelerator_type("NVIDIA_TESLA_T4")
+    .set_accelerator_limit(1)
+    .set_machine_type("n1-standard-4")
+)
 ```
 
 Common methods are `.set_cpu_limit()`, `.set_memory_limit()`, `.set_machine_type()`, `.set_accelerator_type()`, and `.set_accelerator_limit()`. The available accelerator types depend on your region. This is entirely independent of which Docker image is used: all components can share the same base image while running on different hardware.
@@ -557,10 +556,3 @@ Now that we have our environment set up, you need to:
    - Your component code (`src/` directory)
 
 You have until 16/03/2026 23:59 to submit your work on **Gradescope**.
-
-
-
-
-
-
-
