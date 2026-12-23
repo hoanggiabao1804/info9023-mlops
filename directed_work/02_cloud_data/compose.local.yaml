@@ -1,0 +1,25 @@
+services:
+  gcs:
+    image: fsouza/fake-gcs-server:1.56.1
+    command:
+      - -scheme=http
+      - -external-url=http://127.0.0.1:4443
+    ports:
+      - "127.0.0.1:4443:4443"
+
+  bigquery:
+    image: ghcr.io/goccy/bigquery-emulator:0.8.1
+    command: ["--project=lab2-local"]
+    ports:
+      - "127.0.0.1:9050:9050"
+
+  firestore:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.1-emulators
+    command:
+      - gcloud
+      - emulators
+      - firestore
+      - start
+      - --host-port=0.0.0.0:8080
+    ports:
+      - "127.0.0.1:8080:8080"
