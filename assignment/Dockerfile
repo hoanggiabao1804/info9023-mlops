@@ -15,4 +15,4 @@ COPY templates ./templates
 ENV PATH="/app/.venv/bin:$PATH"
 
 EXPOSE 8080
-CMD ["python", "app.py"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "1", "--threads", "8", "app:app"]

@@ -8,6 +8,8 @@ cloudpickle==3.1.3
     # via joblib
 flask==3.1.3
     # via assignment
+gunicorn==23.0.0
+    # via assignment
 itsdangerous==2.2.0
     # via flask
 jinja2==3.1.6
@@ -25,6 +27,8 @@ numpy==2.5.5
     # via
     #   scikit-learn
     #   scipy
+packaging==26.4
+    # via gunicorn
 scikit-learn==1.10.0
     # via assignment
 scipy==1.18.1
