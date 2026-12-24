@@ -1,0 +1,39 @@
+name: lab6-local
+
+x-component: &component
+  image: lab6-pipeline:local
+  build:
+    context: ../../assignment
+    dockerfile: Dockerfile
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+  environment:
+    DATA_FILE: /data/${CSV_FILE:-Housing.csv}
+    TARGET_COLUMN: ${TARGET_COLUMN:-price}
+    ARTIFACT_DIR: /artifacts/${RUN_ID:?Set RUN_ID before running Compose}
+    RANDOM_SEED: "42"
+    EPOCHS: "50"
+    BATCH_SIZE: "32"
+    HIDDEN_SIZE: "64"
+    LEARNING_RATE: "0.001"
+    MPLBACKEND: Agg
+    MPLCONFIGDIR: /tmp/matplotlib
+    PYTHONUNBUFFERED: "1"
+    PYTHONDONTWRITEBYTECODE: "1"
+  volumes:
+    - ../../assignment/data:/data:ro
+    - ../../assignment/artifacts:/artifacts
+  network_mode: none
+
+services:
+  ingest:
+    <<: *component
+    command: [python, -m, src.data_ingestion]
+  preprocess:
+    <<: *component
+    command: [python, -m, src.preprocessing]
+  train:
+    <<: *component
+    command: [python, -m, src.training]
+  evaluate:
+    <<: *component
+    command: [python, -m, src.evaluation]
