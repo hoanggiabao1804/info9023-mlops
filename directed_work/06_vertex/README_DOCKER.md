@@ -2,7 +2,7 @@
 
 Hướng dẫn này thay phần hạ tầng GCP trong [Lab 6](README.md) bằng Docker Compose, giữ bốn bước **ingestion → preprocessing → training → evaluation**, mô hình PyTorch và báo cáo MSE/R²/HTML.
 
-**Phạm vi:** mã nguồn hoàn chỉnh nằm trong `assignment/`, gồm bốn component, Dockerfile và script chạy. Bạn chỉ cần chuẩn bị dataset, chạy pipeline và kiểm tra kết quả. Đây là pipeline local, không phải trình giả lập Vertex AI hay môi trường chạy KFP.
+**Phạm vi:** mã nguồn hoàn chỉnh nằm trong `assignment/`, gồm bốn bước, Dockerfile và script chạy. Phần bên dưới hướng dẫn Compose tuần tự. Với yêu cầu biên dịch KFP v2 và chạy bằng DockerRunner, xem [assignment/README.md](../../assignment/README.md) và `assignment/kfp_pipeline.py`. Cả hai quy trình đều chạy local, không dùng Vertex AI.
 
 ## Chạy nhanh với mã nguồn có sẵn
 
