@@ -1,5 +1,7 @@
 # Lab 7 [Sprint 4, W8]: GPU Serving with vLLM
 
+> Không sử dụng được GCP? Xem [hướng dẫn Docker local](README_DOCKER.md), kèm mã nguồn hoàn chỉnh, cấu hình CPU và GPU tùy chọn.
+
 ## 0. Introduction
 
 In production ML systems, serving large language models efficiently is one of the most challenging infrastructure problems. A naive approach, loading the model into a Python process and running forward passes one request at a time, wastes GPU memory and leaves most of the hardware idle. This lab introduces vLLM, a high-performance serving engine that solves this problem, and walks you through three deployment strategies for it on Google Cloud, going from raw infrastructure to fully managed.
