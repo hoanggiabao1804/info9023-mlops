@@ -1,5 +1,7 @@
 # Lab 6 [Sprint 4, W7]: Vertex AI Pipelines
 
+> Không sử dụng được GCP? Xem [hướng dẫn Lab 6 bằng Docker local](README_DOCKER.md) để thực hành pipeline trên máy cá nhân.
+
 ## 0. Introduction
 The goal of this directed work is to make you familiar with the Vertex AI platform.
 
