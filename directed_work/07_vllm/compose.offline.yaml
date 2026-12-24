@@ -1,0 +1,11 @@
+# Apply only after downloading the pinned model to assignment/models/qwen.
+services:
+  vllm:
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+
+# Local API remains available; this network has no external route.
+networks:
+  default:
+    internal: true
