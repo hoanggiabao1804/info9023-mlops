@@ -1,0 +1,21 @@
+[project]
+name = "assignment"
+version = "0.1.0"
+description = "Lab 6 local housing regression pipeline with PyTorch and Docker"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy==2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=27.0.0",
+    "scikit-learn>=1.10.0",
+    "torch>=2.16.0",
+]
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
