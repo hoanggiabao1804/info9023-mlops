@@ -1,0 +1,517 @@
+{
+  "components": {
+    "comp-evaluate": {
+      "executorLabel": "exec-evaluate",
+      "inputDefinitions": {
+        "artifacts": {
+          "metadata": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "model": {
+            "artifactType": {
+              "schemaTitle": "system.Model",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "training_metrics": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "validation_data": {
+            "artifactType": {
+              "schemaTitle": "system.Dataset",
+              "schemaVersion": "0.0.1"
+            }
+          }
+        }
+      },
+      "outputDefinitions": {
+        "artifacts": {
+          "metrics": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "predictions": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "report": {
+            "artifactType": {
+              "schemaTitle": "system.HTML",
+              "schemaVersion": "0.0.1"
+            }
+          }
+        }
+      }
+    },
+    "comp-ingest": {
+      "executorLabel": "exec-ingest",
+      "inputDefinitions": {
+        "parameters": {
+          "csv_path": {
+            "parameterType": "STRING"
+          },
+          "target": {
+            "parameterType": "STRING"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "artifacts": {
+          "raw": {
+            "artifactType": {
+              "schemaTitle": "system.Dataset",
+              "schemaVersion": "0.0.1"
+            }
+          }
+        }
+      }
+    },
+    "comp-preprocess": {
+      "executorLabel": "exec-preprocess",
+      "inputDefinitions": {
+        "artifacts": {
+          "raw": {
+            "artifactType": {
+              "schemaTitle": "system.Dataset",
+              "schemaVersion": "0.0.1"
+            }
+          }
+        },
+        "parameters": {
+          "csv_name": {
+            "parameterType": "STRING"
+          },
+          "seed": {
+            "parameterType": "NUMBER_INTEGER"
+          },
+          "target": {
+            "parameterType": "STRING"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "artifacts": {
+          "metadata": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "preprocessor": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "train_data": {
+            "artifactType": {
+              "schemaTitle": "system.Dataset",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "validation_data": {
+            "artifactType": {
+              "schemaTitle": "system.Dataset",
+              "schemaVersion": "0.0.1"
+            }
+          }
+        }
+      }
+    },
+    "comp-train": {
+      "executorLabel": "exec-train",
+      "inputDefinitions": {
+        "artifacts": {
+          "train_data": {
+            "artifactType": {
+              "schemaTitle": "system.Dataset",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "validation_data": {
+            "artifactType": {
+              "schemaTitle": "system.Dataset",
+              "schemaVersion": "0.0.1"
+            }
+          }
+        },
+        "parameters": {
+          "batch_size": {
+            "parameterType": "NUMBER_INTEGER"
+          },
+          "epochs": {
+            "parameterType": "NUMBER_INTEGER"
+          },
+          "hidden_size": {
+            "parameterType": "NUMBER_INTEGER"
+          },
+          "learning_rate": {
+            "parameterType": "NUMBER_DOUBLE"
+          },
+          "seed": {
+            "parameterType": "NUMBER_INTEGER"
+          }
+        }
+      },
+      "outputDefinitions": {
+        "artifacts": {
+          "history": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "model": {
+            "artifactType": {
+              "schemaTitle": "system.Model",
+              "schemaVersion": "0.0.1"
+            }
+          },
+          "training_metrics": {
+            "artifactType": {
+              "schemaTitle": "system.Artifact",
+              "schemaVersion": "0.0.1"
+            }
+          }
+        }
+      }
+    }
+  },
+  "deploymentSpec": {
+    "executors": {
+      "exec-evaluate": {
+        "container": {
+          "args": [
+            "evaluate",
+            "--validation-data-in",
+            "{{$.inputs.artifacts['validation_data'].path}}",
+            "--model-in",
+            "{{$.inputs.artifacts['model'].path}}",
+            "--metadata-in",
+            "{{$.inputs.artifacts['metadata'].path}}",
+            "--training-metrics-in",
+            "{{$.inputs.artifacts['training_metrics'].path}}",
+            "--metrics-out",
+            "{{$.outputs.artifacts['metrics'].path}}",
+            "--report-out",
+            "{{$.outputs.artifacts['report'].path}}",
+            "--predictions-out",
+            "{{$.outputs.artifacts['predictions'].path}}",
+            "--executor-input",
+            "{{$}}",
+            "--executor-output",
+            "{{$.outputs.output_file}}"
+          ],
+          "command": [
+            "python",
+            "-m",
+            "src.kfp_bridge"
+          ],
+          "image": "lab6-pipeline:local"
+        }
+      },
+      "exec-ingest": {
+        "container": {
+          "args": [
+            "ingest",
+            "--csv",
+            "{{$.inputs.parameters['csv_path']}}",
+            "--target",
+            "{{$.inputs.parameters['target']}}",
+            "--raw-out",
+            "{{$.outputs.artifacts['raw'].path}}",
+            "--executor-input",
+            "{{$}}",
+            "--executor-output",
+            "{{$.outputs.output_file}}"
+          ],
+          "command": [
+            "python",
+            "-m",
+            "src.kfp_bridge"
+          ],
+          "image": "lab6-pipeline:local"
+        }
+      },
+      "exec-preprocess": {
+        "container": {
+          "args": [
+            "preprocess",
+            "--raw-in",
+            "{{$.inputs.artifacts['raw'].path}}",
+            "--target",
+            "{{$.inputs.parameters['target']}}",
+            "--csv-name",
+            "{{$.inputs.parameters['csv_name']}}",
+            "--seed",
+            "{{$.inputs.parameters['seed']}}",
+            "--train-data-out",
+            "{{$.outputs.artifacts['train_data'].path}}",
+            "--validation-data-out",
+            "{{$.outputs.artifacts['validation_data'].path}}",
+            "--preprocessor-out",
+            "{{$.outputs.artifacts['preprocessor'].path}}",
+            "--metadata-out",
+            "{{$.outputs.artifacts['metadata'].path}}",
+            "--executor-input",
+            "{{$}}",
+            "--executor-output",
+            "{{$.outputs.output_file}}"
+          ],
+          "command": [
+            "python",
+            "-m",
+            "src.kfp_bridge"
+          ],
+          "image": "lab6-pipeline:local"
+        }
+      },
+      "exec-train": {
+        "container": {
+          "args": [
+            "train",
+            "--train-data-in",
+            "{{$.inputs.artifacts['train_data'].path}}",
+            "--validation-data-in",
+            "{{$.inputs.artifacts['validation_data'].path}}",
+            "--seed",
+            "{{$.inputs.parameters['seed']}}",
+            "--epochs",
+            "{{$.inputs.parameters['epochs']}}",
+            "--batch-size",
+            "{{$.inputs.parameters['batch_size']}}",
+            "--hidden-size",
+            "{{$.inputs.parameters['hidden_size']}}",
+            "--learning-rate",
+            "{{$.inputs.parameters['learning_rate']}}",
+            "--model-out",
+            "{{$.outputs.artifacts['model'].path}}",
+            "--training-metrics-out",
+            "{{$.outputs.artifacts['training_metrics'].path}}",
+            "--history-out",
+            "{{$.outputs.artifacts['history'].path}}",
+            "--executor-input",
+            "{{$}}",
+            "--executor-output",
+            "{{$.outputs.output_file}}"
+          ],
+          "command": [
+            "python",
+            "-m",
+            "src.kfp_bridge"
+          ],
+          "image": "lab6-pipeline:local"
+        }
+      }
+    }
+  },
+  "pipelineInfo": {
+    "name": "housing-local-kfp-v2"
+  },
+  "root": {
+    "dag": {
+      "tasks": {
+        "evaluate": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-evaluate"
+          },
+          "dependentTasks": [
+            "preprocess",
+            "train"
+          ],
+          "inputs": {
+            "artifacts": {
+              "metadata": {
+                "taskOutputArtifact": {
+                  "outputArtifactKey": "metadata",
+                  "producerTask": "preprocess"
+                }
+              },
+              "model": {
+                "taskOutputArtifact": {
+                  "outputArtifactKey": "model",
+                  "producerTask": "train"
+                }
+              },
+              "training_metrics": {
+                "taskOutputArtifact": {
+                  "outputArtifactKey": "training_metrics",
+                  "producerTask": "train"
+                }
+              },
+              "validation_data": {
+                "taskOutputArtifact": {
+                  "outputArtifactKey": "validation_data",
+                  "producerTask": "preprocess"
+                }
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "evaluate"
+          }
+        },
+        "ingest": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-ingest"
+          },
+          "inputs": {
+            "parameters": {
+              "csv_path": {
+                "componentInputParameter": "csv_path"
+              },
+              "target": {
+                "componentInputParameter": "target"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "ingest"
+          }
+        },
+        "preprocess": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-preprocess"
+          },
+          "dependentTasks": [
+            "ingest"
+          ],
+          "inputs": {
+            "artifacts": {
+              "raw": {
+                "taskOutputArtifact": {
+                  "outputArtifactKey": "raw",
+                  "producerTask": "ingest"
+                }
+              }
+            },
+            "parameters": {
+              "csv_name": {
+                "componentInputParameter": "csv_name"
+              },
+              "seed": {
+                "componentInputParameter": "seed"
+              },
+              "target": {
+                "componentInputParameter": "target"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "preprocess"
+          }
+        },
+        "train": {
+          "cachingOptions": {
+            "enableCache": true
+          },
+          "componentRef": {
+            "name": "comp-train"
+          },
+          "dependentTasks": [
+            "preprocess"
+          ],
+          "inputs": {
+            "artifacts": {
+              "train_data": {
+                "taskOutputArtifact": {
+                  "outputArtifactKey": "train_data",
+                  "producerTask": "preprocess"
+                }
+              },
+              "validation_data": {
+                "taskOutputArtifact": {
+                  "outputArtifactKey": "validation_data",
+                  "producerTask": "preprocess"
+                }
+              }
+            },
+            "parameters": {
+              "batch_size": {
+                "componentInputParameter": "batch_size"
+              },
+              "epochs": {
+                "componentInputParameter": "epochs"
+              },
+              "hidden_size": {
+                "componentInputParameter": "hidden_size"
+              },
+              "learning_rate": {
+                "componentInputParameter": "learning_rate"
+              },
+              "seed": {
+                "componentInputParameter": "seed"
+              }
+            }
+          },
+          "taskInfo": {
+            "name": "train"
+          }
+        }
+      }
+    },
+    "inputDefinitions": {
+      "parameters": {
+        "batch_size": {
+          "defaultValue": 32.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_INTEGER"
+        },
+        "csv_name": {
+          "defaultValue": "Housing.csv",
+          "isOptional": true,
+          "parameterType": "STRING"
+        },
+        "csv_path": {
+          "parameterType": "STRING"
+        },
+        "epochs": {
+          "defaultValue": 50.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_INTEGER"
+        },
+        "hidden_size": {
+          "defaultValue": 64.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_INTEGER"
+        },
+        "learning_rate": {
+          "defaultValue": 0.001,
+          "isOptional": true,
+          "parameterType": "NUMBER_DOUBLE"
+        },
+        "seed": {
+          "defaultValue": 42.0,
+          "isOptional": true,
+          "parameterType": "NUMBER_INTEGER"
+        },
+        "target": {
+          "defaultValue": "price",
+          "isOptional": true,
+          "parameterType": "STRING"
+        }
+      }
+    }
+  },
+  "schemaVersion": "2.1.0",
+  "sdkVersion": "kfp-2.15.2"
+}
